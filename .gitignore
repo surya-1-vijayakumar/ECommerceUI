@@ -20,6 +20,7 @@
 # Angular
 node_modules/
 dist/
+
 # Angular cache
 .angular/
 **/.angular/
