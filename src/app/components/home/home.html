@@ -1,9 +1,49 @@
+
 <h2>{{ title }}</h2>
 
 <p>{{ message }}</p>
 
-<h3>Product: {{ productName }}</h3>
-
 <button (click)="changeMessage()">Click Me</button>
 
-<button (click)="selectProduct()">Select Product</button>
+<hr>
+
+<h2>Products from SQL Server</h2>
+
+@if (isLoading) {
+  <p>Loading products...</p>
+}
+
+@if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+}
+
+@if (!isLoading && !errorMessage) {
+
+  @if (products.length > 0) {
+
+    @for (product of products; track product.productId) {
+
+      <div class="product-card">
+
+        <h3>{{ product.productName }}</h3>
+
+        <p>{{ product.description }}</p>
+
+        <p>Price: ₹{{ product.price }}</p>
+
+        <p>Category ID: {{ product.categoryId }}</p>
+
+        <p>
+          Status:
+          {{ product.isActive ? 'Active' : 'Inactive' }}
+        </p>
+
+      </div>
+
+    }
+
+  } @else {
+    <p>No products found in the database.</p>
+  }
+
+}

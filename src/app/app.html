@@ -1,5 +1,17 @@
+
 <app-header></app-header>
 
 <app-navbar></app-navbar>
+
+<h2>Parent Component</h2>
+
+<app-product-card
+  [productName]="product"
+  (productSelected)="onProductSelected($event)">
+</app-product-card>
+
+<p>Selected Product: {{ selectedProduct }}</p>
+
+<hr>
 
 <router-outlet></router-outlet>
