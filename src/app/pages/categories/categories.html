@@ -1,0 +1,72 @@
+
+<h2>Category Management</h2>
+
+<h3>
+  {{ editingCategoryId === null ? 'Add New Category' : 'Edit Category' }}
+</h3>
+
+<form (ngSubmit)="editingCategoryId === null ? addCategory() : updateCategory()">
+
+  <label>Category Name:</label>
+
+  <input
+    type="text"
+    name="categoryName"
+    [(ngModel)]="categoryName"
+    placeholder="Enter category name"
+    required
+  />
+
+  <button type="submit">
+    {{ editingCategoryId === null ? 'Add Category' : 'Update Category' }}
+  </button>
+
+  @if (editingCategoryId !== null) {
+    <button type="button" (click)="resetForm()">
+      Cancel
+    </button>
+  }
+
+</form>
+
+<hr>
+
+@if (successMessage) {
+  <p style="color: green">{{ successMessage }}</p>
+}
+
+@if (errorMessage) {
+  <p style="color: red">{{ errorMessage }}</p>
+}
+
+<h3>Categories</h3>
+
+@if (isLoading) {
+  <p>Loading categories...</p>
+} @else if (categories.length === 0) {
+  <p>No categories found.</p>
+} @else {
+  <p>Total Categories: {{ categories.length }}</p>
+
+  @for (category of categories; track category.categoryId) {
+    <div class="category-card">
+      <h4>{{ category.categoryName }}</h4>
+
+      <p>Category ID: {{ category.categoryId }}</p>
+
+      <button
+        type="button"
+        (click)="editCategory(category)">
+        Edit
+      </button>
+
+      <button
+        type="button"
+        (click)="deleteCategory(category.categoryId)">
+        Delete
+      </button>
+    </div>
+
+    <hr>
+  }
+}

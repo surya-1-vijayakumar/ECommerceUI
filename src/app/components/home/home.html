@@ -3,47 +3,167 @@
 
 <p>{{ message }}</p>
 
-<button (click)="changeMessage()">Click Me</button>
+<button type="button" (click)="changeMessage()">Click Me</button>
+
+<hr>
+
+<h2>Manage Products</h2>
+
+<h3>
+  {{ editingProductId === null ? 'Add New Product' : 'Edit Product' }}
+</h3>
+
+<form (ngSubmit)="editingProductId === null ? addProduct() : updateProduct()">
+
+  <div>
+    <label>Product Name:</label>
+    <input type="text" name="productName"
+      [(ngModel)]="productName" required />
+  </div>
+
+  <br>
+
+  <div>
+    <label>Description:</label>
+    <input type="text" name="description"
+      [(ngModel)]="description" />
+  </div>
+
+  <br>
+
+  <div>
+    <label>Price:</label>
+    <input type="number" name="price"
+      [(ngModel)]="price" min="0.01" required />
+  </div>
+
+  <br>
+
+  <div>
+    <label>Category:</label>
+    <select name="categoryId" [(ngModel)]="categoryId" required>
+      <option [ngValue]="null" disabled>Select Category</option>
+      @for (category of categories; track category.categoryId) {
+        <option [ngValue]="category.categoryId">
+          {{ category.categoryName }}
+        </option>
+      }
+    </select>
+  </div>
+
+  <br>
+
+  <label>
+    <input type="checkbox" name="isActive" [(ngModel)]="isActive" />
+    Active
+  </label>
+
+  <br><br>
+
+  <button type="submit">
+    {{ editingProductId === null ? 'Add Product' : 'Update Product' }}
+  </button>
+
+  @if (editingProductId !== null) {
+    <button type="button" (click)="resetForm()">Cancel Edit</button>
+  }
+
+</form>
+
+<hr>
+
+@if (successMessage) {
+  <p style="color: green">{{ successMessage }}</p>
+}
+
+@if (errorMessage) {
+  <p style="color: red">{{ errorMessage }}</p>
+}
 
 <hr>
 
 <h2>Products from SQL Server</h2>
 
+<!-- Search -->
+<div>
+  <label>Search Products:</label>
+  <input
+    type="text"
+    name="searchText"
+    [(ngModel)]="searchText"
+    placeholder="Search by product name..."
+  />
+</div>
+
+<br>
+
+<!-- Category Filter -->
+<div>
+  <label>Filter by Category:</label>
+  <select name="selectedCategoryId" [(ngModel)]="selectedCategoryId">
+    <option [ngValue]="null">All Categories</option>
+    @for (category of categories; track category.categoryId) {
+      <option [ngValue]="category.categoryId">
+        {{ category.categoryName }}
+      </option>
+    }
+  </select>
+</div>
+
+<br>
+
+<!-- Status Filter -->
+<div>
+  <label>Filter by Status:</label>
+  <select name="statusFilter" [(ngModel)]="statusFilter">
+    <option value="all">All Products</option>
+    <option value="active">Active Products</option>
+    <option value="inactive">Inactive Products</option>
+  </select>
+</div>
+
+<br>
+
+<!-- Sorting -->
+<div>
+  <label>Sort Products:</label>
+  <select name="sortOption" [(ngModel)]="sortOption">
+    <option value="default">Default Order</option>
+    <option value="priceLowToHigh">Price: Low to High</option>
+    <option value="priceHighToLow">Price: High to Low</option>
+    <option value="nameAToZ">Name: A to Z</option>
+    <option value="nameZToA">Name: Z to A</option>
+  </select>
+</div>
+
+<hr>
+
 @if (isLoading) {
   <p>Loading products...</p>
-}
+} @else if (displayedProducts.length === 0) {
+  <p>No matching products found.</p>
+} @else {
+  <p>Total Products: {{ displayedProducts.length }}</p>
 
-@if (errorMessage) {
-  <p>{{ errorMessage }}</p>
-}
+  @for (product of displayedProducts; track product.productId) {
+    <div class="product-card">
+      <h3>{{ product.productName }}</h3>
+      <p>{{ product.description }}</p>
+      <p>Price: ₹{{ product.price }}</p>
 
-@if (!isLoading && !errorMessage) {
+      <p>
+        Category:
+        {{ categories.find(c => c.categoryId === product.categoryId)?.categoryName || 'Unknown' }}
+      </p>
 
-  @if (products.length > 0) {
+      <p>Status: {{ product.isActive ? 'Active' : 'Inactive' }}</p>
 
-    @for (product of products; track product.productId) {
+      <button type="button" (click)="editProduct(product)">Edit</button>
 
-      <div class="product-card">
-
-        <h3>{{ product.productName }}</h3>
-
-        <p>{{ product.description }}</p>
-
-        <p>Price: ₹{{ product.price }}</p>
-
-        <p>Category ID: {{ product.categoryId }}</p>
-
-        <p>
-          Status:
-          {{ product.isActive ? 'Active' : 'Inactive' }}
-        </p>
-
-      </div>
-
-    }
-
-  } @else {
-    <p>No products found in the database.</p>
+      <button type="button" (click)="deleteProduct(product.productId)">
+        Delete
+      </button>
+    </div>
+    <hr>
   }
-
 }
