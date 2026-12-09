@@ -1,17 +1,41 @@
 
 import { Routes } from '@angular/router';
+
 import { Home } from './components/home/home';
 import { Categories } from './pages/categories/categories';
+import { Login } from './pages/login/login';
+import { Register } from './pages/register/register';
+
+import { authGuard } from './guards/auth-guard';
+import { roleGuard } from './guards/role-guard';
 
 export const routes: Routes = [
   {
     path: '',
-    component: Home
+    component: Home,
+    canActivate: [authGuard]
   },
   {
     path: 'categories',
-    component: Categories
+    component: Categories,
+    canActivate: [authGuard]
   },
+  {
+    path: 'login',
+    component: Login
+  },
+  {
+    path: 'register',
+    component: Register
+  },
+
+  // Example Admin-only route
+  {
+    path: 'admin',
+    component: Home,
+    canActivate: [roleGuard]
+  },
+
   {
     path: '**',
     redirectTo: ''
