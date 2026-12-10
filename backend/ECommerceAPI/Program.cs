@@ -31,6 +31,9 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<TokenService>();
 
+// Dependency Injection - Cart
+builder.Services.AddScoped<ICartService, CartService>();
+
 // Password Hashing
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 

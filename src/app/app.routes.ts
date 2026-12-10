@@ -5,6 +5,7 @@ import { Home } from './components/home/home';
 import { Categories } from './pages/categories/categories';
 import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
+import { Cart } from './pages/cart/cart';
 
 import { authGuard } from './guards/auth-guard';
 import { roleGuard } from './guards/role-guard';
@@ -21,6 +22,11 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'cart',
+    component: Cart,
+    canActivate: [authGuard]
+  },
+  {
     path: 'login',
     component: Login
   },
@@ -28,14 +34,11 @@ export const routes: Routes = [
     path: 'register',
     component: Register
   },
-
-  // Example Admin-only route
   {
     path: 'admin',
     component: Home,
     canActivate: [roleGuard]
   },
-
   {
     path: '**',
     redirectTo: ''

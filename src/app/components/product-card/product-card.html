@@ -5,4 +5,12 @@
   <button (click)="selectProduct()">
     Select Product
   </button>
+
+  <button (click)="addToCart()">
+    Add to Cart
+  </button>
+
+  @if (message) {
+    <p>{{ message }}</p>
+  }
 </div>

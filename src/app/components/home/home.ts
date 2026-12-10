@@ -13,6 +13,7 @@ import { Category } from '../../models/category';
 
 import { ProductService } from '../../services/product.service';
 import { CategoryService } from '../../services/category.service';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-home',
@@ -25,6 +26,7 @@ export class Home implements OnInit, OnDestroy {
 
   private productService = inject(ProductService);
   private categoryService = inject(CategoryService);
+  private cartService = inject(CartService);
   private cdr = inject(ChangeDetectorRef);
 
   title = 'Welcome to E-Commerce';
@@ -37,6 +39,18 @@ export class Home implements OnInit, OnDestroy {
   selectedCategoryId: number | null = null;
   sortOption = 'default';
   statusFilter = 'all';
+
+  errorMessage = '';
+  successMessage = '';
+  isLoading = false;
+
+  productName = '';
+  description = '';
+  price: number | null = null;
+  categoryId: number | null = null;
+  isActive = true;
+
+  editingProductId: number | null = null;
 
   // Filter by category
   get categoryFilteredProducts(): Product[] {
@@ -98,23 +112,12 @@ export class Home implements OnInit, OnDestroy {
     }
   }
 
-  errorMessage = '';
-  successMessage = '';
-  isLoading = false;
-
-  productName = '';
-  description = '';
-  price: number | null = null;
-  categoryId: number | null = null;
-  isActive = true;
-
-  editingProductId: number | null = null;
-
   ngOnInit(): void {
     this.loadProducts();
     this.loadCategories();
   }
 
+  // GET: Load all products
   loadProducts(): void {
     this.isLoading = true;
     this.errorMessage = '';
@@ -134,6 +137,7 @@ export class Home implements OnInit, OnDestroy {
     });
   }
 
+  // GET: Load categories
   loadCategories(): void {
     this.categoryService.getCategories().subscribe({
       next: (data) => {
@@ -149,6 +153,7 @@ export class Home implements OnInit, OnDestroy {
     });
   }
 
+  // POST: Add product
   addProduct(): void {
     if (
       !this.productName.trim() ||
@@ -183,6 +188,7 @@ export class Home implements OnInit, OnDestroy {
     });
   }
 
+  // Load product into edit form
   editProduct(product: Product): void {
     console.log('EDIT BUTTON CLICKED:', product);
 
@@ -199,6 +205,7 @@ export class Home implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
+  // PUT: Update product
   updateProduct(): void {
     if (
       this.editingProductId === null ||
@@ -238,6 +245,7 @@ export class Home implements OnInit, OnDestroy {
     });
   }
 
+  // DELETE: Delete product
   deleteProduct(id: number): void {
     if (!confirm('Are you sure you want to delete this product?')) {
       return;
@@ -256,6 +264,30 @@ export class Home implements OnInit, OnDestroy {
     });
   }
 
+  // POST: Add product to cart
+  addToCart(product: Product): void {
+    if (!product.isActive) {
+      this.errorMessage = 'This product is inactive.';
+      return;
+    }
+
+    this.cartService.addToCart(product.productId, 1).subscribe({
+      next: () => {
+        this.successMessage =
+          `${product.productName} added to cart successfully!`;
+
+        this.errorMessage = '';
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Add to Cart Error:', error);
+        this.errorMessage = 'Unable to add product to cart.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  // Reset product form
   resetForm(): void {
     this.productName = '';
     this.description = '';

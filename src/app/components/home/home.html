@@ -17,24 +17,36 @@
 
   <div>
     <label>Product Name:</label>
-    <input type="text" name="productName"
-      [(ngModel)]="productName" required />
+    <input
+      type="text"
+      name="productName"
+      [(ngModel)]="productName"
+      required
+    />
   </div>
 
   <br>
 
   <div>
     <label>Description:</label>
-    <input type="text" name="description"
-      [(ngModel)]="description" />
+    <input
+      type="text"
+      name="description"
+      [(ngModel)]="description"
+    />
   </div>
 
   <br>
 
   <div>
     <label>Price:</label>
-    <input type="number" name="price"
-      [(ngModel)]="price" min="0.01" required />
+    <input
+      type="number"
+      name="price"
+      [(ngModel)]="price"
+      min="0.01"
+      required
+    />
   </div>
 
   <br>
@@ -43,6 +55,7 @@
     <label>Category:</label>
     <select name="categoryId" [(ngModel)]="categoryId" required>
       <option [ngValue]="null" disabled>Select Category</option>
+
       @for (category of categories; track category.categoryId) {
         <option [ngValue]="category.categoryId">
           {{ category.categoryName }}
@@ -54,7 +67,11 @@
   <br>
 
   <label>
-    <input type="checkbox" name="isActive" [(ngModel)]="isActive" />
+    <input
+      type="checkbox"
+      name="isActive"
+      [(ngModel)]="isActive"
+    />
     Active
   </label>
 
@@ -87,6 +104,7 @@
 <!-- Search -->
 <div>
   <label>Search Products:</label>
+
   <input
     type="text"
     name="searchText"
@@ -100,8 +118,10 @@
 <!-- Category Filter -->
 <div>
   <label>Filter by Category:</label>
+
   <select name="selectedCategoryId" [(ngModel)]="selectedCategoryId">
     <option [ngValue]="null">All Categories</option>
+
     @for (category of categories; track category.categoryId) {
       <option [ngValue]="category.categoryId">
         {{ category.categoryName }}
@@ -115,6 +135,7 @@
 <!-- Status Filter -->
 <div>
   <label>Filter by Status:</label>
+
   <select name="statusFilter" [(ngModel)]="statusFilter">
     <option value="all">All Products</option>
     <option value="active">Active Products</option>
@@ -127,6 +148,7 @@
 <!-- Sorting -->
 <div>
   <label>Sort Products:</label>
+
   <select name="sortOption" [(ngModel)]="sortOption">
     <option value="default">Default Order</option>
     <option value="priceLowToHigh">Price: Low to High</option>
@@ -143,12 +165,17 @@
 } @else if (displayedProducts.length === 0) {
   <p>No matching products found.</p>
 } @else {
+
   <p>Total Products: {{ displayedProducts.length }}</p>
 
   @for (product of displayedProducts; track product.productId) {
+
     <div class="product-card">
+
       <h3>{{ product.productName }}</h3>
+
       <p>{{ product.description }}</p>
+
       <p>Price: ₹{{ product.price }}</p>
 
       <p>
@@ -158,12 +185,27 @@
 
       <p>Status: {{ product.isActive ? 'Active' : 'Inactive' }}</p>
 
-      <button type="button" (click)="editProduct(product)">Edit</button>
+      <button
+        type="button"
+        (click)="editProduct(product)">
+        Edit
+      </button>
 
-      <button type="button" (click)="deleteProduct(product.productId)">
+      <button
+        type="button"
+        (click)="deleteProduct(product.productId)">
         Delete
       </button>
+
+      <button
+        type="button"
+        (click)="addToCart(product)"
+        [disabled]="!product.isActive">
+        Add to Cart
+      </button>
+
     </div>
+
     <hr>
   }
 }
