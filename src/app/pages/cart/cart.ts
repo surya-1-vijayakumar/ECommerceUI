@@ -1,5 +1,11 @@
 
-import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectorRef,
+  inject
+} from '@angular/core';
+
 import { CartService } from '../../services/cart.service';
 import { CartItem } from '../../models/cart';
 

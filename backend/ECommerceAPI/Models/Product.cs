@@ -15,6 +15,8 @@ namespace ECommerceAPI.Models
 
         public bool IsActive { get; set; } = true;
 
+        public int StockQuantity { get; set; } = 0;
+
         public Category Category { get; set; } = null!;
     }
 }

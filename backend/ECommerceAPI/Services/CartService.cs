@@ -39,7 +39,8 @@ namespace ECommerceAPI.Services
         public async Task AddToCartAsync(int userId, AddToCartDto dto)
         {
             var product = await _context.Products
-                .FirstOrDefaultAsync(p => p.ProductId == dto.ProductId && p.IsActive);
+                .FirstOrDefaultAsync(p =>
+                    p.ProductId == dto.ProductId && p.IsActive);
 
             if (product == null)
                 throw new KeyNotFoundException("Product not found or inactive.");

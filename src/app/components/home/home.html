@@ -166,7 +166,7 @@
   <p>No matching products found.</p>
 } @else {
 
-  <p>Total Products: {{ displayedProducts.length }}</p>
+  <h3>Total Products: {{ displayedProducts.length }}</h3>
 
   @for (product of displayedProducts; track product.productId) {
 
@@ -185,6 +185,11 @@
 
       <p>Status: {{ product.isActive ? 'Active' : 'Inactive' }}</p>
 
+      <p>
+        Stock:
+        <strong>{{ product.stockQuantity }}</strong>
+      </p>
+
       <button
         type="button"
         (click)="editProduct(product)">
@@ -200,8 +205,8 @@
       <button
         type="button"
         (click)="addToCart(product)"
-        [disabled]="!product.isActive">
-        Add to Cart
+        [disabled]="!product.isActive || product.stockQuantity <= 0">
+        {{ product.stockQuantity <= 0 ? 'Out of Stock' : 'Add to Cart' }}
       </button>
 
     </div>

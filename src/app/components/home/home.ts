@@ -51,6 +51,7 @@ export class Home implements OnInit, OnDestroy {
   isActive = true;
 
   editingProductId: number | null = null;
+  editingStockQuantity = 0;
 
   // Filter by category
   get categoryFilteredProducts(): Product[] {
@@ -171,7 +172,8 @@ export class Home implements OnInit, OnDestroy {
       description: this.description,
       price: this.price,
       categoryId: this.categoryId,
-      isActive: this.isActive
+      isActive: this.isActive,
+      stockQuantity: 0
     };
 
     this.productService.addProduct(product).subscribe({
@@ -198,6 +200,7 @@ export class Home implements OnInit, OnDestroy {
     this.price = product.price;
     this.categoryId = product.categoryId;
     this.isActive = product.isActive;
+    this.editingStockQuantity = product.stockQuantity;
 
     this.successMessage = '';
     this.errorMessage = '';
@@ -225,7 +228,8 @@ export class Home implements OnInit, OnDestroy {
       description: this.description,
       price: this.price,
       categoryId: this.categoryId,
-      isActive: this.isActive
+      isActive: this.isActive,
+      stockQuantity: this.editingStockQuantity
     };
 
     this.productService.updateProduct(
@@ -271,6 +275,11 @@ export class Home implements OnInit, OnDestroy {
       return;
     }
 
+    if (product.stockQuantity <= 0) {
+      this.errorMessage = 'This product is out of stock.';
+      return;
+    }
+
     this.cartService.addToCart(product.productId, 1).subscribe({
       next: () => {
         this.successMessage =
@@ -295,6 +304,7 @@ export class Home implements OnInit, OnDestroy {
     this.categoryId = null;
     this.isActive = true;
     this.editingProductId = null;
+    this.editingStockQuantity = 0;
     this.errorMessage = '';
 
     this.cdr.detectChanges();

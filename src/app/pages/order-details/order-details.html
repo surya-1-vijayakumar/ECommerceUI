@@ -1,0 +1,80 @@
+
+<div class="container mt-4">
+
+  <h2>Order Details</h2>
+
+  @if (isLoading) {
+    <p>Loading order details...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+  }
+
+  @if (successMessage) {
+    <p class="text-success">{{ successMessage }}</p>
+  }
+
+  @if (!isLoading && order) {
+
+    <div class="card p-3 mb-3">
+
+      <h3>Order #{{ order.orderId }}</h3>
+
+      <p>
+        Order Date:
+        {{ order.orderDate | date }}
+      </p>
+
+      <p>
+        Status:
+        <strong>{{ order.status }}</strong>
+      </p>
+
+      <p>
+        Delivery Address:
+        {{ order.shippingAddress }}
+      </p>
+
+      <h4>Ordered Products</h4>
+
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of order.orderItems; track $index) {
+            <tr>
+              <td>{{ item.productName }}</td>
+              <td>₹{{ item.unitPrice }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>₹{{ item.subTotal }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <h4>Total: ₹{{ order.totalAmount }}</h4>
+
+      @if (order.status === 'Pending') {
+        <button
+          type="button"
+          class="btn btn-danger"
+          [disabled]="isCancelling"
+          (click)="cancelOrder()">
+          {{ isCancelling ? 'Cancelling...' : 'Cancel Order' }}
+        </button>
+      }
+
+    </div>
+  }
+
+  <a routerLink="/orders">Back to My Orders</a>
+
+</div>

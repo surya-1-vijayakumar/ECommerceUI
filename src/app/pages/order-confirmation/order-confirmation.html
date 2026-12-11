@@ -1,0 +1,50 @@
+
+<div class="container mt-4">
+  <div *ngIf="loading">Loading order details...</div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading && order">
+    <h2 class="text-success">Order Placed Successfully!</h2>
+
+    <p>Order ID: {{ order.orderId }}</p>
+    <p>Order Date: {{ order.orderDate | date }}</p>
+    <p>Status: {{ order.status }}</p>
+    <p>Delivery Address: {{ order.shippingAddress }}</p>
+
+    <h4>Ordered Products</h4>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of order.orderItems">
+          <td>{{ item.productName }}</td>
+          <td>₹{{ item.unitPrice }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.subTotal }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>Total: ₹{{ order.totalAmount }}</h4>
+
+    <div *ngIf="payment">
+      <p>Payment Method: {{ payment.paymentMethod }}</p>
+      <p>Payment Status: {{ payment.paymentStatus }}</p>
+    </div>
+
+    <a routerLink="/orders" class="btn btn-primary">
+      View My Orders
+    </a>
+  </div>
+</div>

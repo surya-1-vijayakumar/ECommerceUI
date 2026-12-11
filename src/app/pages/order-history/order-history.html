@@ -1,0 +1,54 @@
+
+<div class="container mt-4">
+  <h2>My Order History</h2>
+
+  @if (isLoading) {
+    <p>Loading orders...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+  }
+
+  @if (successMessage) {
+    <p class="text-success">{{ successMessage }}</p>
+  }
+
+  @if (!isLoading && orders.length === 0 && !errorMessage) {
+    <h4>No orders found.</h4>
+  }
+
+  @for (order of orders; track order.orderId) {
+    <div class="card p-3 mb-3">
+
+      <h4>Order #{{ order.orderId }}</h4>
+
+      <p>Order Date: {{ order.orderDate | date }}</p>
+
+      <p>
+        Status:
+        <strong>{{ order.status }}</strong>
+      </p>
+
+      <p>Total: ₹{{ order.totalAmount }}</p>
+
+      <p>Delivery Address: {{ order.shippingAddress }}</p>
+
+      <a
+        [routerLink]="['/order-details', order.orderId]"
+        class="btn btn-info mb-2">
+        View Order Details
+      </a>
+
+      @if (order.status === 'Pending') {
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="cancelOrder(order.orderId)">
+          Cancel Order
+        </button>
+      }
+
+    </div>
+  }
+</div>

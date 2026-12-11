@@ -6,4 +6,5 @@ export interface Product {
   price: number;
   categoryId: number;
   isActive: boolean;
+  stockQuantity: number;
 }

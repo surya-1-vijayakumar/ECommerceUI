@@ -1,0 +1,91 @@
+
+<div class="container mt-4">
+  <h2>Checkout</h2>
+
+  @if (isLoadingCart) {
+    <p>Loading cart...</p>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (successMessage) {
+    <div class="alert alert-success">
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (!isLoadingCart && cart.length === 0) {
+    <p>Your cart is empty. Please add products first.</p>
+  }
+
+  @if (!isLoadingCart && cart.length > 0) {
+    <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+      <div class="mb-3">
+        <label class="form-label">Delivery Address</label>
+
+        <textarea
+          class="form-control"
+          rows="4"
+          formControlName="shippingAddress"
+          placeholder="Enter your complete delivery address">
+        </textarea>
+
+        @if (
+          checkoutForm.controls.shippingAddress.touched &&
+          checkoutForm.controls.shippingAddress.invalid
+        ) {
+          <div class="text-danger">
+            @if (checkoutForm.controls.shippingAddress.errors?.['required']) {
+              <small>Delivery address is required.</small>
+            }
+
+            @if (checkoutForm.controls.shippingAddress.errors?.['minlength']) {
+              <small>Address must contain at least 10 characters.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Payment Method</label>
+
+        <select class="form-select" formControlName="paymentMethod">
+          <option value="UPI">UPI</option>
+          <option value="Card">Card</option>
+          <option value="Cash">Cash</option>
+        </select>
+      </div>
+
+      <div class="card p-3 mb-3">
+        <h4>Order Summary</h4>
+
+        @for (item of cart; track item.cartItemId) {
+          <div class="d-flex justify-content-between mb-2">
+            <span>
+              {{ item.productName }} × {{ item.quantity }}
+            </span>
+
+            <strong>₹{{ item.subTotal }}</strong>
+          </div>
+        }
+
+        <hr>
+
+        <h5>Total Amount: ₹{{ totalAmount }}</h5>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="loading">
+        {{ loading ? 'Processing...' : 'Place Order' }}
+      </button>
+
+    </form>
+  }
+</div>
